@@ -1,0 +1,195 @@
+@font-face {
+    font-family: SF Pro Display;
+    src: url(assets/fonts/SFPRODISPLAYBOLD.OTF);
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: SF Pro Display;
+    src: url(assets/fonts/SFPRODISPLAYREGULAR.OTF);
+}
+
+@font-face {
+    font-family: SF Pro Display;
+    src: url(assets/fonts/SFPRODISPLAYMEDIUM.OTF);
+    font-weight: normal;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 1144px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    width: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+ul {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.hero-card-thumb {
+    border: 1px solid #F5F5F5;
+    border-radius: 5px;
+    margin: 48px 0 0 0;
+    padding: 8px;
+    display: flex;
+    gap: 16px;
+    width: 1144px;
+}
+
+main.container {
+    padding-top: 0px;
+}
+
+p {
+    color: #6E6E6E;
+}
+
+section.hero-card-thumb h3 {
+    margin: 8px 0 8px 0;
+    font-family: SF Pro Display;
+    font-weight: bold;
+    font-size: 22px;
+    line-height: 100%;
+}
+
+section.hero-card-thumb p {
+    font-family: SF Pro Display;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.card-cta-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 39px;
+    font-size: 12px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+}
+
+.card-info-footer2 {
+    color: #1473e6;
+}
+
+.card-info-footer2>a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+img.arrow {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    transition: none;
+    cursor: pointer;
+}
+
+/* Arrow hover effects removed to disable animation */
+
+a {
+    text-decoration: none;
+    color: #1473e6;
+}
+
+.grid-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 48px;
+    column-gap: 47px;
+    width: 1144px;
+}
+
+.grid-card {
+    display: grid;
+    border: 1px solid #F5F5F5;
+    border-radius: 5px;
+    margin: 52px 0 0 0;
+    padding: 8px;
+    width: 350px;
+}
+
+.grid-card p {
+    font-family: SF Pro Display;
+    font-size: 14px;
+}
+
+.grid-card-info {
+    margin: 16px 0 8px 0;
+    font-size: 12px;
+}
+
+.grid-card h3 {
+    margin: 0 0 8px 0;
+    font-family: SF Pro Display;
+    font-weight: normal;
+}
+
+footer {
+    text-align: center;
+    margin: 156px 0 0 0;
+}
+
+footer h2 {
+    font-family: SF Pro Display;
+    font-weight: normal;
+    font-size: 32px;
+    margin: 0 0 12px 0;
+}
+
+footer p {
+    font-family: SF Pro Display;
+    font-size: 22px;
+    margin: 0 0 35px 0;
+}
+
+button {
+    background-color: #000000;
+    padding: 12px 55px 12px 55px;
+    font-size: 18px;
+    font-family: SF Pro Display;
+    font-weight: 500;
+    margin: 0 0 227px 0;
+    color: #ffffffff;
+}
+
+/* MOBILE VIEW */
+@media only screen and (max-width: 768px) {
+    .hero-card-thumb {
+        flex-direction: column;
+        max-width: 100%;
+    }
+
+    .card-image {
+        object-fit: contain;
+        max-width: 100%;
+    }
+
+    .grid-card-container {
+        grid-template-columns: repeat(1, 1fr);
+        width: 0;
+    }
+
+    footer p {
+        font-size: revert;
+    }
+}

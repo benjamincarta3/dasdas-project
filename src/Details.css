@@ -1,0 +1,129 @@
+@font-face {
+    font-family: SF Pro Display;
+    src: url(/fonts/SFPRODISPLAYBOLD.OTF);
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: SF Pro Display;
+    src: url(/fonts/SFPRODISPLAYREGULAR.OTF);
+    font-weight: normal;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 1144px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    width: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+ul {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.hero-article {
+    margin: 60px 0 0 180px;
+}
+
+p {
+    color: #6E6E6E;
+}
+
+.hero-article-headline-block {
+    font-size: 12px;
+    margin: 0 0 10px 0;
+    font-family: SF Pro Display;
+}
+
+.hero-article h4 {
+    font-size: 32px;
+    font-family: SF Pro Display;
+    font-weight: bold;
+    width: 693px;
+    margin: 0 0 23px 0;
+}
+
+.hero-article-body {
+    font-family: SF Pro Display;
+    line-height: 21px;
+    width: 705px;
+}
+
+.card-image-d {
+    margin: 50px 0 39px 71px;
+}
+
+h3 {
+    margin: 60px 0 23px 0;
+}
+
+.article-section-body {
+    font-family: SF Pro Display;
+    font-weight: bold;
+}
+
+.grid-card-container-d {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 48px;
+    column-gap: 47px;
+    width: 1144px;
+}
+
+.grid-card {
+    display: grid;
+    border: 1px solid #F5F5F5;
+    border-radius: 5px;
+    padding: 8px;
+    width: 350px;
+}
+
+.grid-card p {
+    font-family: SF Pro Display;
+    font-size: 14px;
+}
+
+.grid-card-info {
+    margin: 16px 0 8px 0;
+    font-size: 12px;
+}
+
+.grid-card h3 {
+    margin: 0 0 8px 0;
+    font-family: SF Pro Display;
+    font-weight: normal;
+}
+
+.card-cta-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 39px;
+    font-size: 12px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+}
+
+.card-info-footer2 {
+    color: #1473e6;
+    ;
+}
+
+/* header layout handled by existing header rules */
