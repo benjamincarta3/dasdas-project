@@ -1,122 +1,216 @@
-import logo from './assets/images/dasdas-logo.png'
-import twitter from './assets/icons/twitter.svg'
-import dribbble from './assets/icons/dribbble.svg'
-import figma from './assets/icons/figma.svg'
-import github from './assets/icons/github.svg'
-import dot from './assets/icons/dot.svg'
-import arrow from './assets/icons/arrow.svg'
-import cardImage6 from './assets/images/card-image-6.png'
-import cardImage2 from './assets/images/card-image-2.png'
-import cardImage3 from './assets/images/card-image-3.png'
-import cardImage4 from './assets/images/card-image-4.png'
-import React from 'react'
-import { Link } from 'react-router-dom'
-import './Details.css'
-import Header from './components/Header'
+
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+import {
+  getPostById,
+  getPostCategory,
+  getRelatedPosts,
+} from "./services/api";
+import arrow from "./assets/icons/arrow.svg";
+import "./Details.css";
+import Header from "./components/Header";
 
 export default function Details() {
+  const { id } = useParams();
+
+  const [post, setPost] = useState(null);
+  const [morePosts, setMorePosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch selected article
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchPost = async () => {
+      try {
+        setLoading(true);
+        setError("");
+        setPost(null);
+
+        const response = await getPostById(id, controller.signal);
+        setPost(response.data);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.log(error);
+        setError("Unable to load this article.");
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+
+    fetchPost();
+    return () => controller.abort();
+  }, [id]);
+
+  // Fetch other articles
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchMorePosts = async () => {
+      try {
+        const response = await getRelatedPosts(controller.signal);
+
+        const otherPosts = response.data
+          .filter((item) => String(item.id) !== String(id))
+          .slice(0, 3);
+
+        setMorePosts(otherPosts);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.log("Unable to load more articles:", error);
+      }
+    };
+
+    fetchMorePosts();
+    return () => controller.abort();
+  }, [id]);
+
+  // Get article information
+  const featuredImage = post?.yoast_head_json?.og_image?.[0]?.url;
+
+  const featuredAuthor =
+    post?.yoast_head_json?.author || "TechCrunch";
+
+  const featuredCategory = getPostCategory(post);
+
+  if (loading || (post && String(post.id) !== String(id))) {
     return (
-        <div className="container details-page">
-            <Header />
-            <main>
-                <article>
-                    <div className="container">
-                        <div className="hero-article">
-                            <p className="hero-article-headline-block">By Ryan Jackson · 2 Month Ago </p>
-                            <h4>Optimizing CSS for faster page loads </h4>
-                            <p className="hero-article-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut labore et
-                                dolore magna aliqua. Nunc non blandit massa enim. Pulvinar sapien et ligula ullamcorper malesuada proin
-                                libero nunc consequat. Aliquam sem fringilla ut morbi tincidunt augue interdum velit. Tellus elementum
-                                sagittis vitae et leo duis ut diam. Eget nullam non nisi est sit amet. Dignissim suspendisse in est ante
-                                in nibh mauris. Nec feugiat in fermentum posuere urna. Diam in arcu cursus euismod quis viverra.
-                                Facilisis mauris sit amet massa vitae tortor condimentum lacinia. Diam quam nulla porttitor massa id
-                                neque aliquam vestibulum morbi. Sed egestas egestas fringilla phasellus faucibus scelerisque eleifend.
-                                Sed elementum tempus egestas sed sed risus pretium quam vulputate. Lacus sed turpis tincidunt id aliquet
-                                risus feugiat in ante. Viverra nibh cras pulvinar mattis nunc sed blandit libero. Morbi tincidunt augue
-                                interdum velit euismod in. Accumsan lacus vel facilisis volutpat est velit egestas dui. Erat
-                                pellentesque adipiscing commodo elit at imperdiet. Quis risus sed vulputate odio ut. Nulla aliquet enim
-                                tortor at auctor urna.</p>
-                            <img src={cardImage6} alt="card grid layout" className="card-image-d" />
-                            <p className="hero-article-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-                                dolore magna aliqua. Nunc non blandit massa enim. Pulvinar sapien et ligula ullamcorper malesuada proin
-                                libero nunc consequat. Aliquam sem fringilla ut morbi tincidunt augue interdum velit. Tellus elementum
-                                sagittis vitae et leo duis ut diam. Eget nullam non nisi est sit amet. Dignissim suspendisse in est ante
-                                in nibh mauris. Nec feugiat in fermentum posuere urna. Diam in arcu cursus euismod quis viverra.
-                                Facilisis mauris sit amet massa vitae tortor condimentum lacinia. Diam quam nulla porttitor massa id
-                                neque aliquam vestibulum morbi. Sed egestas egestas fringilla phasellus faucibus scelerisque eleifend.
-                                Sed elementum tempus egestas sed sed risus pretium quam vulputate. Lacus sed turpis tincidunt id aliquet
-                                risus feugiat in ante. Viverra nibh cras pulvinar mattis nunc sed blandit libero. Morbi tincidunt augue
-                                interdum velit euismod in. Accumsan lacus vel facilisis volutpat est velit egestas dui. Erat
-                                pellentesque adipiscing commodo elit at imperdiet. Quis risus sed vulputate odio ut. Nulla aliquet enim
-                                tortor at auctor urna. <br /><br />
+      <div
+        className="loading-screen details-loading-screen"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="loader" aria-hidden="true" />
+        <p>Loading article...</p>
+      </div>
+    );
+  }
 
-                                Proin fermentum leo vel orci porta non pulvinar neque. In egestas erat imperdiet sed euismod nisi porta
-                                lorem. Metus vulputate eu scelerisque felis imperdiet proin fermentum. Luctus venenatis lectus magna
-                                fringilla. Nunc scelerisque viverra mauris in aliquam. Et molestie ac feugiat sed lectus vestibulum
-                                mattis. Sem et tortor consequat id porta nibh venenatis cras sed. Sed felis eget velit aliquet sagittis
-                                id. Auctor neque vitae tempus quam pellentesque nec nam aliquam sem. Tincidunt ornare massa eget egestas
-                                purus viverra accumsan in. Aliquet lectus proin nibh nisl condime.</p>
-                        </div>
-                    </div>
-                </article>
-                <h3 className="article-section-body">More Articles</h3>
-                {/* post card start */}
-                <div className="grid-card-container-d">
-                    <div className="grid-card">
-                        <img src={cardImage2} alt="grid of content cards" />
-                        <p className="grid-card-info"><b>Front-end</b> · 1 Month Ago </p>
-                        <h3>Css Grid</h3>
-                        <p className="grid-card-info-2">The CSS Grid Layout Module offers a grid-based layout system, with rows
-                            and
-                            columns, making it easier
-                            to design web pages without having to use floats and positioning.</p>
-                        <div className="card-cta-bottom">
-                            <p className="card-info-footer">12 Min Read</p>
-                            <div className="card-footer">
-                                <p className="card-info-footer2"><Link to="/details"> Read Full <img className="arrow" src={arrow} alt="arrow" /></Link></p>
-                            </div>
-                        </div>
-                    </div>
-                    {/* post card end */}
+  return (
+    <div className="container details-page">
+      <Header />
 
-                    {/* post card start */}
-                    <div className="grid-card">
-                        <img src={cardImage3} alt="grid of content cards" />
-                        <p className="grid-card-info"><b>Front-end</b> · 2 Month Ago </p>
-                        <h3>Colors in Css</h3>
-                        <p className="grid-card-info-2">Colors play a vital role in making a web page usable or not. In CSS, we
-                            can control the foreground and background color of an element with the color and background
-                            properties.</p>
-                        <div className="card-cta-bottom">
-                            <p className="card-info-footer">8 Min Read</p>
-                            <div className="card-footer">
-                                <p className="card-info-footer2"><Link to="/details"> Read Full <img className="arrow" src={arrow} alt="arrow" /></Link></p>
-                            </div>
-                        </div>
-                    </div>
-                    {/* post card end */}
+      <main>
+        {error ? (
+          <p>{error}</p>
+        ) : post ? (
+          <article>
+            <div className="container">
+              <div className="hero-article">
 
-                    {/* post card start */}
-                    <div className="grid-card">
-                        <img src={cardImage4} alt="grid of content cards" />
-                        <p className="grid-card-info"><b>Front-end</b> · 2 Month Ago </p>
-                        <h3>Css Variables</h3>
-                        <p className="grid-card-info-2">CSS variables are custom properties that cascade normally and even
-                            inherit.
-                            They start with a reserved -- prefix, and there are no real rules about their value.</p>
-                        <div className="card-cta-bottom">
-                            <p className="card-info-footer">10 Min Read</p>
-                            <div className="card-footer">
-                                <p className="card-info-footer2"><Link to="/details"> Read Full <img className="arrow" src={arrow} alt="arrow" /></Link></p>
-                            </div>
-                        </div>
+                <p className="hero-article-headline-block">
+                  {featuredCategory} · By {featuredAuthor} ·{" "}
+                  {new Date(post.date).toLocaleDateString()}
+                </p>
+
+                <h4
+                  dangerouslySetInnerHTML={{
+                    __html: post.title.rendered,
+                  }}
+                />
+
+                {featuredImage && (
+                  <img
+                    src={featuredImage}
+                    alt={post.title.rendered}
+                    className="card-image-d"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                )}
+
+                <div
+                  className="hero-article-body"
+                  dangerouslySetInnerHTML={{
+                    __html: post.content.rendered,
+                  }}
+                />
+
+                <p>
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View original article
+                  </a>
+                </p>
+
+              </div>
+            </div>
+          </article>
+        ) : (
+          <p>Article not found.</p>
+        )}
+
+        {/* More Articles Section */}
+        <section>
+          <h3 className="article-section-body">
+            More Articles
+          </h3>
+
+          <div className="grid-card-container-d">
+            {morePosts.map((item) => {
+              const image =
+                item.yoast_head_json?.og_image?.[0]?.url;
+              const category = getPostCategory(item);
+
+              return (
+                <div className="grid-card" key={item.id}>
+
+                  {image && (
+                    <img
+                      src={image}
+                      alt={item.title.rendered}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+
+                  <p className="grid-card-info">
+                    <b>{category}</b> ·{" "}
+                    {new Date(item.date).toLocaleDateString()}
+                  </p>
+
+                  <h3
+                    dangerouslySetInnerHTML={{
+                      __html: item.title.rendered,
+                    }}
+                  />
+
+                  <div
+                    className="grid-card-info-2"
+                    dangerouslySetInnerHTML={{
+                      __html: item.excerpt.rendered,
+                    }}
+                  />
+
+                  <div className="card-cta-bottom">
+                    <p className="card-info-footer">
+                      Read Article
+                    </p>
+
+                    <div className="card-footer">
+                      <p className="card-info-footer2">
+                        <Link to={`/details/${item.id}`}>
+                          Read Full{" "}
+                          <img
+                            className="arrow"
+                            src={arrow}
+                            alt="arrow"
+                          />
+                        </Link>
+                      </p>
                     </div>
-                    {/* post card end */}
+                  </div>
+
                 </div>
-
-            </main>
-
-        </div >
-    )
+              );
+            })}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
 }

@@ -5,37 +5,67 @@ import figma from "../assets/icons/figma.svg";
 import github from "../assets/icons/github.svg";
 import dot from "../assets/icons/dot.svg";
 
+
 function Header() {
     return (
         <header className="container">
             <img src={logo} alt="logo" width="80" height="80" />
+
             <div className="items">
                 <ul>
                     <li>
-                        <img src={twitter} alt="twitter" />
+                        <a
+                            href="https://x.com/yourusername"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Twitter / X"
+                        >
+                            <img src={twitter} alt="Twitter" />
+                        </a>
                     </li>
+
+                    <li><img src={dot} alt="" /></li>
+
                     <li>
-                        <img src={dot} alt="dot" />
+                        <a
+                            href="https://dribbble.com/yourusername"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Dribbble"
+                        >
+                            <img src={dribbble} alt="Dribbble" />
+                        </a>
                     </li>
+
+                    <li><img src={dot} alt="" /></li>
+
                     <li>
-                        <img src={dribbble} alt="dribbble" />
+                        <a
+                            href="https://www.figma.com/@yourusername"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Figma"
+                        >
+                            <img src={figma} alt="Figma" />
+                        </a>
                     </li>
+
+                    <li><img src={dot} alt="" /></li>
+
                     <li>
-                        <img src={dot} alt="dot" />
-                    </li>
-                    <li>
-                        <img src={figma} alt="figma" />
-                    </li>
-                    <li>
-                        <img src={dot} alt="dot" />
-                    </li>
-                    <li>
-                        <img src={github} alt="github" />
+                        <a
+                            href="https://github.com/yourusername"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                        >
+                            <img src={github} alt="GitHub" />
+                        </a>
                     </li>
                 </ul>
             </div>
         </header>
-    )
+    );
 }
 
 export default Header;
