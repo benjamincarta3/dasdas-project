@@ -82,9 +82,9 @@ export default function Details() {
           className="loading-screen details-loading-screen"
           role="status"
           aria-live="polite"
+          aria-label="Loading article"
         >
           <div className="loader" aria-hidden="true" />
-          <p>Loading article...</p>
         </main>
       </div>
     );

@@ -15,7 +15,7 @@ function Header() {
                 <ul>
                     <li>
                         <a
-                            href="https://x.com/yourusername"
+                            href="https://techcrunch.com"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Twitter / X"
