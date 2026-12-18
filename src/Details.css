@@ -10,8 +10,14 @@
     font-weight: normal;
 }
 
-.details-loading-screen {
+.details-loading-page {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
+}
+
+.details-loading-screen {
+    flex: 1;
 }
 
 .details-page main {

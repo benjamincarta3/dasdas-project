@@ -76,13 +76,16 @@ export default function Details() {
 
   if (loading || (post && String(post.id) !== String(id))) {
     return (
-      <div
-        className="loading-screen details-loading-screen"
-        role="status"
-        aria-live="polite"
-      >
-        <div className="loader" aria-hidden="true" />
-        <p>Loading article...</p>
+      <div className="container details-page details-loading-page">
+        <Header />
+        <main
+          className="loading-screen details-loading-screen"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="loader" aria-hidden="true" />
+          <p>Loading article...</p>
+        </main>
       </div>
     );
   }
